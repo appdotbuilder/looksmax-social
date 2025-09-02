@@ -1,7 +1,18 @@
+import { db } from '../db';
+import { commentsTable } from '../db/schema';
 import { type Comment } from '../schema';
+import { eq } from 'drizzle-orm';
 
 export async function getCommentsByPostId(postId: number): Promise<Comment[]> {
-    // This is a placeholder declaration! Real code should be implemented here.
-    // The goal of this handler is fetching all comments for a specific post.
-    return [];
+  try {
+    const result = await db.select()
+      .from(commentsTable)
+      .where(eq(commentsTable.post_id, postId))
+      .execute();
+
+    return result;
+  } catch (error) {
+    console.error('Failed to fetch comments:', error);
+    throw error;
+  }
 }
